@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lerobot-hdf5-bridge"
+version = "0.1.0"
+description = "Bidirectional LeRobotDataset and HDF5 conversion with a small validation UI."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "gradio>=5.0",
+    "h5py>=3.10",
+    "huggingface-hub>=0.35",
+    "imageio[ffmpeg]>=2.34",
+    "lerobot==0.5.1",
+    "numpy>=1.26",
+    "packaging>=24.0",
+    "pandas>=2.0",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+lerobot-hdf5 = "lerobot_hdf5_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
